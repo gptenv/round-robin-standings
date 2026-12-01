@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "teams": {
+      "minItems": 2,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "points": {
+      "type": "object",
+      "properties": {
+        "win": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "draw": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "loss": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "win",
+        "draw",
+        "loss"
+      ],
+      "additionalProperties": false
+    },
+    "matches": {
+      "maxItems": 496,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "home": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "away": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "home_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "away_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "home",
+          "away",
+          "home_score",
+          "away_score"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "teams",
+    "points",
+    "matches"
+  ],
+  "additionalProperties": false
+}
